@@ -1,0 +1,39 @@
+{
+  "name": "pckt-button",
+  "version": "0.1.0",
+  "description": "Embeddable split-button widget for pckt.blog — links to the blog and the most recent post",
+  "type": "module",
+  "main": "dist/pckt-button.min.js",
+  "module": "dist/pckt-button.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/pckt-button.esm.js",
+      "default": "./dist/pckt-button.min.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "pckt",
+    "pckt.blog",
+    "atproto",
+    "standard.site",
+    "web-component",
+    "blog-button",
+    "custom-element"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.3.5"
+  }
+}
