@@ -1,6 +1,6 @@
 {
   "name": "pckt-button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Embeddable split-button widget for pckt.blog — links to the blog and the most recent post",
   "type": "module",
   "main": "dist/pckt-button.min.js",
