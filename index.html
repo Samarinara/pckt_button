@@ -3,44 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pckt-button demo</title>
+  <title>pckt-button example</title>
   <style>
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       min-height: 100vh;
       margin: 0;
       background: #faf4ec;
-      padding: 20px;
+      padding: 40px 20px;
     }
 
-    .demo-section {
-      margin: 24px;
+    .header {
       text-align: center;
+      margin-bottom: 40px;
     }
 
-    h2 {
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a110b;
+      margin: 0 0 6px;
+    }
+
+    .header p {
       font-size: 14px;
+      color: #666;
+      margin: 0;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .example {
+      width: 100%;
+    }
+
+    .example-label {
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #8b4513;
-      margin-bottom: 12px;
+      letter-spacing: 0.06em;
+      color: #8b7355;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .example-label code {
+      font-size: 12px;
+      text-transform: none;
+      letter-spacing: normal;
+      background: #e5d7c4;
+      color: #5a4030;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .example-desc {
+      font-size: 12px;
+      color: #8b7355;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: #dccfc0;
+      margin: 0 auto;
+    }
+
+    .usage {
+      background: #1a110b;
+      color: #e8d5c4;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .usage h3 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d4915e;
+      margin: 0 0 10px;
+    }
+
+    .usage pre {
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .usage code {
+      color: #d4915e;
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .custom-row pckt-button {
+      --pckt-radius: 8px;
+      --pckt-height: 48px;
+    }
+
+    .custom-row pckt-button:last-child {
+      --pckt-blog-bg: #2d1e12;
+      --pckt-blog-text: #e8d5c4;
+      --pckt-post-bg: #1a110b;
+      --pckt-post-text: #e8d5c4;
+      --pckt-accent: #d4915e;
     }
   </style>
 </head>
 <body>
-  <div class="demo-section">
-    <h2>blog-url (auto-discover)</h2>
-    <pckt-button blog-url="https://samarinara.pckt.blog"></pckt-button>
+  <div class="header">
+    <h1>pckt-button</h1>
+    <p>Embeddable split-button widget for pckt.blog</p>
   </div>
 
-  <div class="demo-section">
-    <h2>handle (AT Protocol)</h2>
-    <pckt-button handle="samarinara.bsky.social"></pckt-button>
+  <div class="grid">
+    <div class="example">
+      <div class="example-label">by AT Protocol handle <code>handle="..."</code></div>
+      <pckt-button handle="samarinara.bsky.social"></pckt-button>
+      <div class="example-desc">Resolves via bsky.social → PDS → fetches publication + most recent post</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="example">
+      <div class="example-label">by blog URL <code>blog-url="..."</code></div>
+      <pckt-button blog-url="https://samarinara.pckt.blog"></pckt-button>
+      <div class="example-desc">Auto-discovers the AT Protocol handle from the blog domain</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="example">
+      <div class="example-label">custom blog name <code>blog-name="..."</code></div>
+      <pckt-button handle="samarinara.bsky.social" blog-name="Sam's Blog"></pckt-button>
+      <div class="example-desc">Override the blog name shown on the right half</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="example">
+      <div class="example-label">customized with CSS variables</div>
+      <div class="custom-row">
+        <pckt-button handle="samarinara.bsky.social" blog-name="Sam"></pckt-button>
+        <pckt-button handle="samarinara.bsky.social" blog-name="Sam"></pckt-button>
+      </div>
+      <div class="example-desc">Resized and recolored via <code>--pckt-radius</code>, <code>--pckt-height</code>, <code>--pckt-blog-bg</code>, etc.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="usage">
+      <h3>How to use</h3>
+      <pre><code>&lt;!-- load the script once -->
+&lt;script src="https://unpkg.com/pckt-button/dist/pckt-button.min.js">&lt;/script>
+
+&lt;!-- use the element anywhere -->
+&lt;pckt-button handle="your-handle.bsky.social">&lt;/pckt-button></code></pre>
+    </div>
   </div>
 
   <script src="./dist/pckt-button.min.js"></script>
