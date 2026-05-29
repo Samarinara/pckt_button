@@ -1,27 +1,27 @@
-import { LitElement, html, css, unsafeCSS } from 'lit'
-import { property, state } from 'lit/decorators.js'
+import { LitElement, html, css, unsafeCSS } from "lit";
+import { property, state } from "lit/decorators.js";
 import {
   getPublicationByBlogUrl,
   getPublicationByHandle,
   getRecentPost,
   type Publication,
   type DocumentRecord,
-} from './atproto.js'
+} from "./atproto.js";
 
-const PCTK_BLUE = '#58A7FF'
-const PCTK_GREEN = '#21DC66'
+const PCTK_RED = "#FF5D5B";
+const PCTK_BLUE = "#58A7FF";
 
 export class PcktButton extends LitElement {
   static styles = css`
     :host {
-      --pckt-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --pckt-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --pckt-radius: 14px;
       --pckt-gap: 2px;
       --pckt-height: 56px;
-      --pckt-blog-bg: #1a1a2e;
-      --pckt-blog-text: #ffffff;
-      --pckt-post-bg: #16213e;
+      --pckt-post-bg: ${unsafeCSS(PCTK_BLUE)};
       --pckt-post-text: #ffffff;
+      --pckt-blog-bg: ${unsafeCSS(PCTK_RED)};
+      --pckt-blog-text: #ffffff;
       --pckt-accent: ${unsafeCSS(PCTK_BLUE)};
       --pckt-transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       display: inline-block;
@@ -41,12 +41,16 @@ export class PcktButton extends LitElement {
       border-radius: var(--pckt-radius);
       overflow: hidden;
       gap: var(--pckt-gap);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.12),
+        0 1px 4px rgba(0, 0, 0, 0.08);
       transition: box-shadow var(--pckt-transition);
     }
 
     .wrapper:hover {
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .half {
@@ -59,7 +63,9 @@ export class PcktButton extends LitElement {
       color: inherit;
       cursor: pointer;
       user-select: none;
-      transition: flex var(--pckt-transition), background var(--pckt-transition),
+      transition:
+        flex var(--pckt-transition),
+        background var(--pckt-transition),
         opacity var(--pckt-transition);
       position: relative;
       overflow: hidden;
@@ -67,7 +73,7 @@ export class PcktButton extends LitElement {
     }
 
     .half::before {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       opacity: 0;
@@ -77,21 +83,31 @@ export class PcktButton extends LitElement {
     .half-left {
       background: var(--pckt-post-bg);
       color: var(--pckt-post-text);
-      border-radius: calc(var(--pckt-radius) - 1px) 0 0 calc(var(--pckt-radius) - 1px);
+      border-radius: calc(var(--pckt-radius) - 1px) 0 0
+        calc(var(--pckt-radius) - 1px);
     }
 
     .half-left::before {
-      background: linear-gradient(135deg, ${unsafeCSS(PCTK_BLUE)}22, transparent);
+      background: linear-gradient(
+        135deg,
+        ${unsafeCSS(PCTK_BLUE)}22,
+        transparent
+      );
     }
 
     .half-right {
       background: var(--pckt-blog-bg);
       color: var(--pckt-blog-text);
-      border-radius: 0 calc(var(--pckt-radius) - 1px) calc(var(--pckt-radius) - 1px) 0;
+      border-radius: 0 calc(var(--pckt-radius) - 1px)
+        calc(var(--pckt-radius) - 1px) 0;
     }
 
     .half-right::before {
-      background: linear-gradient(225deg, ${unsafeCSS(PCTK_GREEN)}22, transparent);
+      background: linear-gradient(
+        225deg,
+        ${unsafeCSS(PCTK_RED)}22,
+        transparent
+      );
     }
 
     .wrapper.hover-left .half-left {
@@ -156,13 +172,27 @@ export class PcktButton extends LitElement {
       opacity: 0.4;
     }
 
-    .loading-dot:nth-child(1) { animation: pulse 1.2s ease-in-out infinite; }
-    .loading-dot:nth-child(2) { animation: pulse 1.2s ease-in-out 0.2s infinite; }
-    .loading-dot:nth-child(3) { animation: pulse 1.2s ease-in-out 0.4s infinite; }
+    .loading-dot:nth-child(1) {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .loading-dot:nth-child(2) {
+      animation: pulse 1.2s ease-in-out 0.2s infinite;
+    }
+    .loading-dot:nth-child(3) {
+      animation: pulse 1.2s ease-in-out 0.4s infinite;
+    }
 
     @keyframes pulse {
-      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
-      40% { opacity: 1; transform: scale(1.2); }
+      0%,
+      80%,
+      100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
     }
 
     .loading-state,
@@ -213,76 +243,78 @@ export class PcktButton extends LitElement {
     .wrapper:hover .divider {
       opacity: 0;
     }
-  `
+  `;
 
-  @property({ type: String, attribute: 'blog-url' }) blogUrl?: string
-  @property({ type: String, attribute: 'handle' }) handle?: string
-  @property({ type: String, attribute: 'blog-name' }) blogName?: string
+  @property({ type: String, attribute: "blog-url" }) blogUrl?: string;
+  @property({ type: String, attribute: "handle" }) handle?: string;
+  @property({ type: String, attribute: "blog-name" }) blogName?: string;
 
-  @state() private _loading = true
-  @state() private _error = ''
-  @state() private _pub: Publication | null = null
-  @state() private _post: DocumentRecord | null = null
-  @state() private _hoverSide: 'left' | 'right' | null = null
+  @state() private _loading = true;
+  @state() private _error = "";
+  @state() private _pub: Publication | null = null;
+  @state() private _post: DocumentRecord | null = null;
+  @state() private _hoverSide: "left" | "right" | null = null;
 
   connectedCallback() {
-    super.connectedCallback()
-    this._load()
+    super.connectedCallback();
+    this._load();
   }
 
   private async _load() {
-    this._loading = true
-    this._error = ''
+    this._loading = true;
+    this._error = "";
 
     try {
-      let pub: Publication & { did: string; pds: string }
+      let pub: Publication & { did: string; pds: string };
 
       if (this.blogUrl) {
-        const url = this.blogUrl.replace(/\/+$/, '')
-        pub = await getPublicationByBlogUrl(url)
+        const url = this.blogUrl.replace(/\/+$/, "");
+        pub = await getPublicationByBlogUrl(url);
       } else if (this.handle) {
-        pub = await getPublicationByHandle(this.handle)
+        pub = await getPublicationByHandle(this.handle);
       } else {
-        throw new Error('Provide either blog-url or handle')
+        throw new Error("Provide either blog-url or handle");
       }
 
-      this._pub = pub
+      this._pub = pub;
 
-      const post = await getRecentPost(pub.pds, pub.did)
-      this._post = post
+      const post = await getRecentPost(pub.pds, pub.did);
+      this._post = post;
     } catch (e) {
-      this._error = e instanceof Error ? e.message : 'Failed to load'
+      this._error = e instanceof Error ? e.message : "Failed to load";
     } finally {
-      this._loading = false
+      this._loading = false;
     }
   }
 
   private _blogHref() {
-    return this._pub?.url || this.blogUrl || '#'
+    return this._pub?.url || this.blogUrl || "#";
   }
 
   private _postHref() {
-    if (!this._pub || !this._post) return '#'
-    return `${this._pub.url.replace(/\/+$/, '')}${this._post.path}`
+    if (!this._pub || !this._post) return "#";
+    return `${this._pub.url.replace(/\/+$/, "")}${this._post.path}`;
   }
 
   private _postTitle() {
-    return this._post?.title || 'Latest Post'
+    return this._post?.title || "Latest Post";
   }
 
   private _blogName() {
-    return this.blogName || this._pub?.name || 'Blog'
+    return this.blogName || this._pub?.name || "Blog";
   }
 
   render() {
-    const wrapperClass = this._hoverSide === 'left'
-      ? 'wrapper hover-left'
-      : this._hoverSide === 'right'
-        ? 'wrapper hover-right'
-        : 'wrapper'
+    const wrapperClass =
+      this._hoverSide === "left"
+        ? "wrapper hover-left"
+        : this._hoverSide === "right"
+          ? "wrapper hover-right"
+          : "wrapper";
 
     return html`
-      <div class="${wrapperClass}"
+      <div
+        class="${wrapperClass}"
         @mouseleave=${() => (this._hoverSide = null)}
       >
         <div class="divider"></div>
@@ -302,12 +334,20 @@ export class PcktButton extends LitElement {
             `
           : this._error
             ? html`
-                <a class="half half-left error-state" href=${this._blogHref()} target="_blank" rel="noopener">
-                  <span>pckt</span>
+                <a
+                  class="half half-left error-state"
+                  href=${this._blogHref()}
+                  target="_blank"
+                  rel="noopener"
+                >
                   <span>${this._blogName()}</span>
                 </a>
-                <a class="half half-right error-state" href=${this._blogHref()} target="_blank" rel="noopener">
-                  <span>pckt</span>
+                <a
+                  class="half half-right error-state"
+                  href=${this._blogHref()}
+                  target="_blank"
+                  rel="noopener"
+                >
                   <span>${this._blogName()}</span>
                 </a>
               `
@@ -317,7 +357,7 @@ export class PcktButton extends LitElement {
                   href=${this._postHref()}
                   target="_blank"
                   rel="noopener"
-                  @mouseenter=${() => (this._hoverSide = 'left')}
+                  @mouseenter=${() => (this._hoverSide = "left")}
                 >
                   <span class="label">Latest</span>
                   <span class="title">${this._postTitle()}</span>
@@ -327,14 +367,13 @@ export class PcktButton extends LitElement {
                   href=${this._blogHref()}
                   target="_blank"
                   rel="noopener"
-                  @mouseenter=${() => (this._hoverSide = 'right')}
+                  @mouseenter=${() => (this._hoverSide = "right")}
                 >
                   <span class="label">Blog</span>
                   <span class="title blog-name">${this._blogName()}</span>
-                  <span class="badge">pckt</span>
                 </a>
               `}
       </div>
-    `
+    `;
   }
 }

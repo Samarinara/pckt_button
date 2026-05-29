@@ -641,8 +641,8 @@ var __decorateClass = (decorators, target, key, kind) => {
   if (result) __defProp(target, key, result);
   return result;
 };
+const PCTK_RED = "#FF5D5B";
 const PCTK_BLUE = "#58A7FF";
-const PCTK_GREEN = "#21DC66";
 const _PcktButton = class _PcktButton extends i {
   constructor() {
     super(...arguments);
@@ -694,7 +694,8 @@ const _PcktButton = class _PcktButton extends i {
   render() {
     const wrapperClass = this._hoverSide === "left" ? "wrapper hover-left" : this._hoverSide === "right" ? "wrapper hover-right" : "wrapper";
     return b`
-      <div class="${wrapperClass}"
+      <div
+        class="${wrapperClass}"
         @mouseleave=${() => this._hoverSide = null}
       >
         <div class="divider"></div>
@@ -711,12 +712,20 @@ const _PcktButton = class _PcktButton extends i {
                 <span class="loading-dot"></span>
               </div>
             ` : this._error ? b`
-                <a class="half half-left error-state" href=${this._blogHref()} target="_blank" rel="noopener">
-                  <span>pckt</span>
+                <a
+                  class="half half-left error-state"
+                  href=${this._blogHref()}
+                  target="_blank"
+                  rel="noopener"
+                >
                   <span>${this._blogName()}</span>
                 </a>
-                <a class="half half-right error-state" href=${this._blogHref()} target="_blank" rel="noopener">
-                  <span>pckt</span>
+                <a
+                  class="half half-right error-state"
+                  href=${this._blogHref()}
+                  target="_blank"
+                  rel="noopener"
+                >
                   <span>${this._blogName()}</span>
                 </a>
               ` : b`
@@ -739,7 +748,6 @@ const _PcktButton = class _PcktButton extends i {
                 >
                   <span class="label">Blog</span>
                   <span class="title blog-name">${this._blogName()}</span>
-                  <span class="badge">pckt</span>
                 </a>
               `}
       </div>
@@ -748,14 +756,14 @@ const _PcktButton = class _PcktButton extends i {
 };
 _PcktButton.styles = i$3`
     :host {
-      --pckt-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --pckt-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --pckt-radius: 14px;
       --pckt-gap: 2px;
       --pckt-height: 56px;
-      --pckt-blog-bg: #1a1a2e;
-      --pckt-blog-text: #ffffff;
-      --pckt-post-bg: #16213e;
+      --pckt-post-bg: ${r$4(PCTK_BLUE)};
       --pckt-post-text: #ffffff;
+      --pckt-blog-bg: ${r$4(PCTK_RED)};
+      --pckt-blog-text: #ffffff;
       --pckt-accent: ${r$4(PCTK_BLUE)};
       --pckt-transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       display: inline-block;
@@ -775,12 +783,16 @@ _PcktButton.styles = i$3`
       border-radius: var(--pckt-radius);
       overflow: hidden;
       gap: var(--pckt-gap);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.12),
+        0 1px 4px rgba(0, 0, 0, 0.08);
       transition: box-shadow var(--pckt-transition);
     }
 
     .wrapper:hover {
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .half {
@@ -793,7 +805,9 @@ _PcktButton.styles = i$3`
       color: inherit;
       cursor: pointer;
       user-select: none;
-      transition: flex var(--pckt-transition), background var(--pckt-transition),
+      transition:
+        flex var(--pckt-transition),
+        background var(--pckt-transition),
         opacity var(--pckt-transition);
       position: relative;
       overflow: hidden;
@@ -801,7 +815,7 @@ _PcktButton.styles = i$3`
     }
 
     .half::before {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       opacity: 0;
@@ -811,21 +825,31 @@ _PcktButton.styles = i$3`
     .half-left {
       background: var(--pckt-post-bg);
       color: var(--pckt-post-text);
-      border-radius: calc(var(--pckt-radius) - 1px) 0 0 calc(var(--pckt-radius) - 1px);
+      border-radius: calc(var(--pckt-radius) - 1px) 0 0
+        calc(var(--pckt-radius) - 1px);
     }
 
     .half-left::before {
-      background: linear-gradient(135deg, ${r$4(PCTK_BLUE)}22, transparent);
+      background: linear-gradient(
+        135deg,
+        ${r$4(PCTK_BLUE)}22,
+        transparent
+      );
     }
 
     .half-right {
       background: var(--pckt-blog-bg);
       color: var(--pckt-blog-text);
-      border-radius: 0 calc(var(--pckt-radius) - 1px) calc(var(--pckt-radius) - 1px) 0;
+      border-radius: 0 calc(var(--pckt-radius) - 1px)
+        calc(var(--pckt-radius) - 1px) 0;
     }
 
     .half-right::before {
-      background: linear-gradient(225deg, ${r$4(PCTK_GREEN)}22, transparent);
+      background: linear-gradient(
+        225deg,
+        ${r$4(PCTK_RED)}22,
+        transparent
+      );
     }
 
     .wrapper.hover-left .half-left {
@@ -890,13 +914,27 @@ _PcktButton.styles = i$3`
       opacity: 0.4;
     }
 
-    .loading-dot:nth-child(1) { animation: pulse 1.2s ease-in-out infinite; }
-    .loading-dot:nth-child(2) { animation: pulse 1.2s ease-in-out 0.2s infinite; }
-    .loading-dot:nth-child(3) { animation: pulse 1.2s ease-in-out 0.4s infinite; }
+    .loading-dot:nth-child(1) {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .loading-dot:nth-child(2) {
+      animation: pulse 1.2s ease-in-out 0.2s infinite;
+    }
+    .loading-dot:nth-child(3) {
+      animation: pulse 1.2s ease-in-out 0.4s infinite;
+    }
 
     @keyframes pulse {
-      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
-      40% { opacity: 1; transform: scale(1.2); }
+      0%,
+      80%,
+      100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
     }
 
     .loading-state,
